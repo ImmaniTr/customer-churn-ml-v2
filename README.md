@@ -1,38 +1,101 @@
 # Customer Churn Prediction V2 (XGBoost + Threshold Optimization)
 
-## Project Description
-This project is the second version of the Customer Churn Prediction project using the Telco Customer Churn dataset.
+## Project Overview
 
-Version 1 established a baseline workflow using Logistic Regression and Balanced Random Forest. Version 2 builds on that foundation by implementing **XGBoost** and optimizing the classification threshold to improve churn detection.
+This repository represents the iterative improvement phase of a multi-stage end-to-end Machine Learning project focused on customer churn prediction.
 
-The main objective is to identify customers at risk of leaving in order to support proactive retention strategies.
+Version 1 established the baseline workflow using Logistic Regression and Balanced Random Forest. Version 2 builds upon that foundation by improving predictive performance through:
 
-This version focuses on:
-- Improving churn detection using XGBoost
-- Optimizing the classification threshold based on business needs
-- Comparing results against the Version 1 baseline
-- Preparing the model for future deployment
+- XGBoost implementation
+- Threshold optimization
+- Business-oriented model evaluation
+- Comparative analysis against previous production candidates
+- Preparation for production-oriented deployment workflows
+
+The main objective remains identifying customers at risk of leaving in order to support proactive retention strategies.
 
 ---
 
-## Previous Version
+# Project Ecosystem
 
-Version 1 included the full exploratory data analysis, baseline modeling, and Random Forest evaluation.
+This repository is part of a complete Machine Learning lifecycle project.
 
-If you want to review the complete data cleaning process, full EDA, and baseline modeling workflow, please refer to the Version 1 repository:
+## Repository Flow
 
-**Version 1 Repository:**  
-https://github.com/ImmaniTr/customer-churn-ml-v1 
+| Stage | Repository | Purpose |
+|---|---|---|
+| 1 | [customer-churn-ml-v1](https://github.com/ImmaniTr/customer-churn-ml-v1) | Baseline modeling, EDA and first production candidate |
+| 2 | [customer-churn-ml-api-v1](https://github.com/ImmaniTr/customer-churn-ml-api-v1) | Local FastAPI implementation |
+| 3 | [customer-churn-ml-api-aws-v1](https://github.com/ImmaniTr/customer-churn-ml-api-aws-v1) | Initial AWS deployment |
+| 4 | [customer-churn-aws-deployment-v1](https://github.com/ImmaniTr/customer-churn-aws-deployment-v1) | Production-oriented deployment with monitoring and CI/CD |
+| 5 | [customer-churn-ml-v2](https://github.com/ImmaniTr/customer-churn-ml-v2) | Improved XGBoost model with threshold optimization |
+| 6 | [customer-churn-aws-deployment-v2](https://github.com/ImmaniTr/customer-churn-aws-deployment-v2) | Production deployment with metric validation gates and MLOps improvements |
+
+---
+
+# Project Evolution
+
+The project evolved through multiple stages:
+
+### Version 1 Foundation
+- Exploratory Data Analysis
+- Baseline machine learning models
+- Random Forest deployment candidate
+- FastAPI serving layer
+- AWS deployment
+- Monitoring and CI/CD
+
+### Version 2 Improvement Cycle
+This repository focuses on:
+- stronger predictive performance
+- improved churn detection
+- business-oriented threshold optimization
+- iterative model comparison
+- production-oriented deployment preparation
+
+The project later evolved into:
+- metric validation gates
+- stronger CI/CD workflows
+- basic ML governance practices
+- production-oriented MLOps workflows
+
+through:
+
+[customer-churn-aws-deployment-v2](https://github.com/ImmaniTr/customer-churn-aws-deployment-v2)
+
+---
+
+## Relationship with Previous Version
+
+Version 1 established:
+- full EDA workflow
+- preprocessing pipeline
+- baseline model evaluation
+- Balanced Random Forest deployment candidate
+
+See:
+[customer-churn-ml-v1](https://github.com/ImmaniTr/customer-churn-ml-v1)
+
+This repository extends that work by focusing on iterative machine learning improvement rather than repeating the entire exploratory workflow.
 
 ---
 
 ## Dataset
-- Source: Kaggle  
-- Link: https://www.kaggle.com/datasets/blastchar/telco-customer-churn  
-- Name: Telco Customer Churn  
-- Description: Customer data from a telecommunications company, including services, billing information, customer tenure, and churn behavior.
 
-Main variables:
+- Source: Kaggle
+- Dataset: Telco Customer Churn
+- Link: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+
+### Dataset Description
+
+Customer information from a telecommunications company including:
+- billing information
+- service subscriptions
+- customer tenure
+- churn behavior
+
+### Main Variables
+
 - `tenure`: Customer tenure  
 - `MonthlyCharges`: Monthly charges  
 - `TotalCharges`: Total accumulated charges  
@@ -46,86 +109,134 @@ Main variables:
 ## Methodology
 
 ### 1. Data Cleaning
-The cleaning process follows the same logic as Version 1 to maintain consistency between experiments:
 
-- Data type conversion  
-- Handling missing values  
-- Consistency checks for numerical variables  
+The cleaning process follows the same logic as Version 1 to maintain consistency across experiments.
+
+Implemented steps:
+- data type conversion
+- missing value handling
+- numerical consistency validation
+
+---
 
 ### 2. Exploratory Data Analysis (EDA)
-Instead of repeating the full EDA from Version 1, this version summarizes the most relevant business patterns:
 
-- Customers with lower tenure are more likely to churn  
-- Month-to-month contracts show higher churn risk  
-- Customers with higher monthly charges tend to show greater churn probability  
+Instead of repeating the full Version 1 EDA, this version summarizes the most relevant business insights:
+
+- Customers with lower tenure show higher churn probability
+- Month-to-month contracts present elevated churn risk
+- Higher monthly charges correlate with greater churn probability
+
+---
 
 ### 3. Preprocessing
-The preprocessing workflow uses a reproducible machine learning pipeline:
 
-- Separation of numerical and categorical features  
-- Encoding of categorical variables using OneHotEncoder` 
-- Use of ColumnTransformer and Pipeline to prevent data leakage  
+The preprocessing workflow uses reproducible machine learning pipelines:
 
-Unlike some linear models, XGBoost does not require numerical feature scaling.
+- numerical and categorical feature separation
+- OneHotEncoder for categorical variables
+- ColumnTransformer and Pipeline
+- data leakage prevention
+
+Unlike some linear models, XGBoost does not require feature scaling.
+
+---
 
 ### 4. Modeling
-The main model developed in this version was:
+
+The main model implemented in this version was:
 
 - XGBoost Classifier
 
-Additional exploratory tests were also conducted using hyperparameter adjustments and alternative models such as LightGBM. However, the improvements were not substantial compared with XGBoost combined with threshold optimization.
+Additional exploratory tests included:
+- hyperparameter experimentation
+- LightGBM comparisons
+- alternative threshold evaluations
+
+However, XGBoost combined with threshold optimization provided the best balance between:
+- predictive performance
+- simplicity
+- deployment readiness
+
+---
 
 ### 5. Threshold Optimization
-After evaluating the XGBoost model with the default threshold of `0.50`, multiple threshold values were tested to improve the balance between precision and recall.
 
-The selected final threshold was:
+After evaluating the default threshold (`0.50`), multiple threshold values were tested to improve the balance between:
+- recall
+- precision
+- business-oriented churn detection
 
-**Threshold = 0.45**
+Final selected threshold:
 
-This threshold improved churn recall while maintaining a reasonable balance with precision and F1-score.
+## Threshold = 0.45
 
-### 6. Evaluation
+This improved churn recall while maintaining a reasonable balance with precision and F1-score.
+
+This phase represents one of the most important business-oriented improvements of the project.
+
+---
+
+### 6. Model Evaluation
+
 Models were evaluated using:
-
-- Accuracy  
-- Precision  
-- Recall  
-- F1-score  
-- Confusion matrix  
-- ROC-AUC  
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+- ROC-AUC
 
 ---
 
 ## Results
 
 ### Key Findings
-- XGBoost improved churn detection compared with the Version 1 Balanced Random Forest baseline  
-- Threshold tuning improved recall for the churn class  
-- The final model is better aligned with retention strategies, where missing a churn customer can be costly  
-- The default threshold is not always the best decision boundary for business problems  
 
-### Model Performance Comparison
+- XGBoost improved churn detection compared with the Version 1 baseline
+- Threshold tuning improved recall for the churn class
+- Business-oriented threshold selection improved retention alignment
+- The default classification threshold is not always optimal for business problems
+
+---
+
+## Model Performance Comparison
 
 | Version | Model | Threshold | Recall (Churn) | Precision (Churn) | F1-score | Accuracy | ROC-AUC |
-|--------|-------|-----------|----------------|-------------------|----------|----------|---------|
+|---|---|---|---|---|---|---|---|
 | V1 | Balanced Random Forest | 0.50 | 0.71 | 0.55 | 0.62 | 0.77 | - |
 | V2 | XGBoost | 0.50 | 0.76 | 0.52 | 0.62 | 0.75 | 0.84 |
 | V2 Final | XGBoost | 0.45 | 0.80 | 0.51 | 0.625 | 0.74 | 0.84 |
 
-### Final Model
-The selected final model was:
+---
+
+## Final Model
+
+Selected final model:
 
 **XGBoost with optimized threshold = 0.45**
 
 Final performance:
+- Recall: 0.80
+- Precision: 0.51
+- F1-score: 0.625
+- Accuracy: 0.74
+- ROC-AUC: 0.84
 
-- Recall (churn): 0.80  
-- Precision (churn): 0.51  
-- F1-score: 0.625  
-- Accuracy: 0.74  
-- ROC-AUC: 0.84  
+This model improved churn detection capability compared with the Version 1 deployment candidate.
 
-This model provides a stronger churn detection capability than the Version 1 baseline, making it more suitable for proactive retention campaigns.
+---
+
+## Business Perspective
+
+From a business standpoint, failing to identify a customer likely to churn can be more costly than generating additional false positives.
+
+For this reason, Version 2 prioritizes:
+- higher churn recall
+- proactive customer retention
+- business-oriented decision thresholds
+
+Threshold optimization became one of the highest-impact improvements of the project.
 
 ---
 
@@ -133,88 +244,107 @@ This model provides a stronger churn detection capability than the Version 1 bas
 
 The final model was packaged using joblib.
 
-The saved artifact includes:
+Packaged artifacts include:
+- trained XGBoost pipeline
+- optimized threshold (0.45)
 
-- Trained XGBoost pipeline  
-- Selected classification threshold (0.45)  
-
-This allows the same prediction logic to be reused later in an API or cloud deployment.
+This allows the same prediction logic to be reused later in APIs and production deployments.
 
 ---
 
-## Conclusions
+## Implemented Production Extensions
 
-This project successfully evolved the model developed in Version 1 into a more robust and business-oriented solution.
+The deployment and operationalization phase of this model was implemented in:
 
-The implementation of **XGBoost** improved the model's ability to detect customers at risk of churn compared with the Balanced Random Forest baseline. Later, through **threshold tuning**, it was possible to adjust the decision rule in order to prioritize higher churn detection without significantly harming the overall balance of performance.
+[customer-churn-aws-deployment-v2](https://github.com/ImmaniTr/customer-churn-aws-deployment-v2)
 
-### Key Findings
-- Customers with lower tenure show a higher probability of churn  
-- Month-to-month contracts present the highest cancellation risk  
-- Higher monthly charges are associated with greater churn probability  
-- Threshold optimization proved to be a practical and high-impact improvement for the business  
-
-### Additional Validation
-During development, exploratory tests were also conducted using hyperparameter tuning and alternative models such as LightGBM. However, the observed improvements were not significant compared with **XGBoost with an optimized threshold**, so a simpler, stronger, and easier-to-deploy solution was prioritized.
-
-### Final Conclusion
-The combination of **XGBoost + optimized threshold (0.45)** made Version 2 a stronger option for retention strategies by identifying a larger proportion of customers at risk of leaving.
+Implemented additions include:
+- AWS deployment
+- CI/CD automation
+- metric validation gates
+- monitoring with CloudWatch
+- production-oriented API deployment
+- basic MLOps governance practices
 
 ---
 
 ## Limitations
 
-Although the results were positive, the project still has some limitations:
+Although results improved significantly, the project still has limitations:
 
-- A public dataset was used, which has a more limited scope than real business data  
-- No temporal variables related to recent customer behavior were included  
-- Hyperparameter tuning and alternative model testing were exploratory rather than exhaustive  
-- The economic cost of false positives and false negatives was not explicitly modeled  
-- A formal production monitoring layer was not implemented  
+- public dataset limitations
+- no temporal behavioral variables
+- exploratory hyperparameter tuning
+- no explicit cost modeling
+- no formal drift monitoring
 
 ---
 
-## Next Steps
+## Future Improvements
 
-### Modeling
-- Perform a deeper hyperparameter search for XGBoost  
-- Revisit comparisons with LightGBM and CatBoost using cross-validation  
-- Evaluate additional balancing techniques such as SMOTE  
-- Optimize the threshold based on real business cost-benefit scenarios  
-
-### Interpretability
-- Implement feature importance analysis  
-- Incorporate SHAP for global and individual prediction explanations  
-
-### Production / MLOps
-- Deploy the model through an API on AWS  
-- Automate testing and continuous deployment  
-- Monitor data drift and production model performance  
-- Define a periodic retraining strategy  
+Potential future improvements include:
+- deeper hyperparameter optimization
+- LightGBM and CatBoost benchmarking
+- SHAP explainability
+- drift monitoring
+- automated retraining
+- MLflow integration
+- periodic retraining strategies
 
 ---
 
 ## Technologies Used
-- Python  
-- Pandas, NumPy  
-- Scikit-learn  
-- XGBoost  
-- Matplotlib, Seaborn  
-- Joblib  
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
+- Matplotlib
+- Seaborn
+- Joblib
+
+---
+
+## Key Insight
+
+This repository demonstrates the transition from:
+
+**Baseline Machine Learning → Iterative ML Improvement**
+
+It introduces:
+- threshold optimization
+- business-oriented evaluation
+- iterative experimentation
+- deployment-oriented model packaging
+
+and serves as the modeling foundation for the Version 2 production deployment workflow.
 
 ---
 
 ## Author
 
 **Immani Trejo**  
-Data Science | Machine Learning | IT Background  
+Data Science | Machine Learning | Cloud Deployment
 
-Experience in data analysis, applied statistics, machine learning, cloud-based deployment, and IT operations.
+Background in:
+- machine learning
+- applied statistics
+- cloud deployment
+- IT operations
+- end-to-end ML workflows
 
 ---
 
-⭐ **Recruiter Note**
+## Recruiter Note
 
-This project demonstrates the evolution of a machine learning solution from a baseline Random Forest model to a more advanced XGBoost-based approach.
+This repository demonstrates the evolution of a machine learning solution from a baseline Random Forest model into a stronger XGBoost-based approach focused on business-oriented churn detection.
 
-It highlights practical decision-making in machine learning by improving churn detection through threshold optimization, while keeping the solution simple, interpretable, and ready for future deployment.
+It showcases:
+- iterative machine learning improvement
+- threshold optimization
+- comparative model analysis
+- deployment-oriented thinking
+- production-ready packaging
+
+This repository represents the iterative improvement stage of a broader end-to-end Machine Learning and MLOps workflow.
